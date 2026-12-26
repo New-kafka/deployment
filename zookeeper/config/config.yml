@@ -1,16 +1,23 @@
+# Runtime config for Zookeeper (read by viper from ./config/config.yml).
+# Secrets are NOT stored here: postgres.password comes from env POSTGRES_PASSWORD,
+# api_key from env ZK_API_KEY, broker_api_key from env ZK_BROKER_API_KEY.
 health_check_path: "/healthz"
 port: 8000
+replica: 2
+broker_health_check_interval: 10s
+auto_scaling_interval: 15s
+scale_factor: 2
+broker_request_timeout: 5s
+broker_failure_threshold: 3
 brokers:
   - name: "broker1"
     host: "http://broker1:8080"
   - name: "broker2"
     host: "http://broker2:8080"
   - name: "broker3"
-    host: "http://broker2:8080"
-replica: 2
+    host: "http://broker3:8080"
 postgres:
   host: "postgres-zookeeper"
   port: 5432
   dbname: "postgres"
   user: "postgres"
-  password: "postgres"

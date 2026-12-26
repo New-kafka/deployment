@@ -1,9 +1,13 @@
+# Runtime config for Broker (read by viper from ./config/config.yml).
+# Secrets are NOT stored here: postgres.password comes from env POSTGRES_PASSWORD,
+# api_key from env API_KEY.
+name: "broker2"
 port: 8080
 health_check_path: /healthz
+log_level: info
 
 postgres:
   host: "postgres-broker2"
   port: 5432
   user: "postgres"
-  password: "postgres"
   dbname: "postgres"

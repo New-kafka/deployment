@@ -1,0 +1,9 @@
+# Postgres data directories (zookeeper/data, broker/data1..3, ...). Glob so data1/data2/data3 match.
+data/
+data*/
+**/data/
+**/data*/
+# Local secrets / overrides. The example file is the only env file that is committed.
+.env
+.env.*
+!.env.example
